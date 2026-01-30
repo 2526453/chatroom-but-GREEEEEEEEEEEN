@@ -1,0 +1,203 @@
+/* Core Theme */
+body {
+  background-color: #000000;
+  color: #00ff00;
+  font-family: 'Courier New', Courier, monospace;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Prevents scrollbars from images */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Container to keep UI above images */
+.main-container {
+  position: relative;
+  z-index: 10;
+  width: 90%;
+  max-width: 600px;
+  background: rgba(
+    0,
+    0,
+    0,
+    0.85
+  ); /* Slight transparency to see ghosts behind */
+  padding: 20px;
+  border: 1px solid #00ff00;
+}
+
+/* Spooky Image Placements */
+.ghost {
+  position: fixed;
+  z-index: 1;
+  opacity: 0.3; /* Makes them look transparent/ghostly */
+  filter: grayscale(100%) sepia(100%) hue-rotate(90deg); /* Forces them to look green */
+  pointer-events: none; /* Allows you to click "through" the images */
+}
+
+.top-left {
+  top: 0;
+  left: 0;
+  width: 250px;
+}
+.bottom-right {
+  bottom: 0;
+  right: 0;
+  width: 300px;
+}
+.top-right {
+  top: 10px;
+  right: 10px;
+  width: 150px;
+  opacity: 0.15;
+}
+
+.ghost-center {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  opacity: 0.1;
+  width: 80%;
+  max-width: 800px;
+  animation: flicker 4s infinite;
+}
+
+/* Flicker Animation for the 2000s CRT feel */
+@keyframes flicker {
+  0% {
+    opacity: 0.1;
+  }
+  5% {
+    opacity: 0.2;
+  }
+  10% {
+    opacity: 0.1;
+  }
+  15% {
+    opacity: 0.3;
+  }
+  20% {
+    opacity: 0.1;
+  }
+  100% {
+    opacity: 0.1;
+  }
+}
+
+/* Chat UI Styling */
+#chat-box {
+  height: 350px;
+  border: 1px solid #00ff00;
+  background: transparent;
+  overflow-y: scroll;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.msg {
+  margin-bottom: 8px;
+  border-left: 3px solid #049904;
+  padding-left: 10px;
+}
+.user {
+  font-weight: bold;
+  color: #00ff00;
+  text-shadow: 0 0 5px #00ff00;
+}
+
+#typing-indicator {
+  height: 20px;
+  font-size: 0.8em;
+  margin-bottom: 5px;
+  color: #049604;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.input-row {
+  display: flex;
+  gap: 5px;
+}
+
+input[type='text'] {
+  background: #000;
+  border: 1px solid #00ff00;
+  color: #00ff00;
+  padding: 10px;
+  font-family: inherit;
+}
+
+#content {
+  flex-grow: 1;
+}
+
+button {
+  background: #00ff00;
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #04b404;
+  color: #fff;
+}
+
+/* The "Screen Shake" Animation */
+@keyframes shake {
+  0% {
+    transform: translate(1px, 1px) rotate(0deg);
+  }
+  10% {
+    transform: translate(-1px, -2px) rotate(-1deg);
+  }
+  20% {
+    transform: translate(-3px, 0px) rotate(1deg);
+  }
+  30% {
+    transform: translate(3px, 2px) rotate(0deg);
+  }
+  40% {
+    transform: translate(1px, -1px) rotate(1deg);
+  }
+  50% {
+    transform: translate(-1px, 2px) rotate(-1deg);
+  }
+  60% {
+    transform: translate(-3px, 1px) rotate(0deg);
+  }
+  70% {
+    transform: translate(3px, 1px) rotate(-1deg);
+  }
+  80% {
+    transform: translate(-1px, -1px) rotate(1deg);
+  }
+  90% {
+    transform: translate(1px, 2px) rotate(0deg);
+  }
+  100% {
+    transform: translate(1px, -2px) rotate(-1deg);
+  }
+}
+
+/* Class to be applied via JS */
+.shake-trigger {
+  animation: shake 0.3s;
+  animation-iteration-count: 1;
+  border-color: #ff0000 !important; /* Flash red briefly */
+}
+
+/* Matrix-style text glitch */
+.glitch-text {
+  text-shadow: 2px 0 #ff0000, -2px 0 #0000ff;
+  animation: flicker 0.1s infinite;
+}
