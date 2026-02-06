@@ -201,3 +201,84 @@ button:hover {
   text-shadow: 2px 0 #ff0000, -2px 0 #0000ff;
   animation: flicker 0.1s infinite;
 }
+
+#chat-interface {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Adds space between the rows */
+  max-width: 400px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#message-content {
+  padding: 8px;
+  width: 100%;
+}
+
+.file-area {
+  margin-top: 5px;
+  font-size: 0.9em;
+  color: #555;
+}
+
+#send-btn {
+  padding: 5px;
+  cursor: pointer;
+  background-color: #04b404; /* Supabase green */
+  color: #00ff00;
+  border: none;
+  border-radius: 4px;
+}
+.file-area {
+  margin: 10px 0;
+  font-size: 0.8em;
+  border: 1px dashed #00ff00;
+  padding: 5px;
+}
+
+#image-input {
+  color: #00ff00;
+  font-family: inherit;
+}
+
+:root {
+  --main-theme: #00ff00; /* Default Green */
+}
+
+body {
+  background-color: #000000;
+  color: var(--main-theme);
+  border: 1px solid var(--main-theme);
+}
+
+.main-container {
+  border: 1px solid var(--main-theme);
+}
+
+.user, button, input[type='text'] {
+  color: var(--main-theme);
+  border-color: var(--main-theme);
+}
+
+/* The Rainbow Animation */
+@keyframes rainbow-cycle {
+  0% { color: #ff0000; border-color: #ff0000; }
+  17% { color: #ff8800; border-color: #ff8800; }
+  33% { color: #ffff00; border-color: #ffff00; }
+  50% { color: #00ff00; border-color: #00ff00;; }
+  67% { color: #0000ff; border-color: #0000ff; }
+  83% { color: #8800ff; border-color: #8800ff; }
+  100% { color: #ff0000; border-color: #ff0000;; }
+}
+
+/* A class to apply the animation to everything */
+.rainbow-mode, .rainbow-mode * {
+  animation: rainbow-cycle 2s linear infinite !important;
+  transition: all 0.5s ease;
+}
+

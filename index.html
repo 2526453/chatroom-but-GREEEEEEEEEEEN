@@ -22,19 +22,16 @@
       <div id="typing-indicator"></div>
 
       <div class="controls">
-        <input
-          type="text"
-          id="username"
-          placeholder="IDENTIFY YOURSELF..."
-          maxlength="15"
-        />
+        <input type="text" id="username" placeholder="IDENTIFY YOURSELF..." maxlength="15" />
         <div class="input-row">
-          <input type="text" id="content" placeholder="TRANSMIT MESSAGE..." />
-          <button onclick="sendMessage()">SEND</button>
+            <input type="text" id="content" placeholder="TRANSMIT MESSAGE..." />
         </div>
-      </div>
+        <div class="file-area">
+            <label for="image-input">ATTACH IMAGE:</label>
+            <input type="file" id="image-input" accept="image/*" />
+        </div>
+        <button id="send-btn">SEND!@#$;^78~=//,`>?+</button>
     </div>
-
     <script src="app.js"></script>
   </body>
 </html>
